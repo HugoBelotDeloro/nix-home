@@ -21,6 +21,8 @@
     ./homelab.nix
     flake-inputs.nixos-hardware.nixosModules.framework-12th-gen-intel
     flake-inputs.self.nixosModules.display-manager
+    flake-inputs.self.nixosModules.niri
+    flake-inputs.self.nixosModules.hyprland
   ];
 
   nix.settings.experimental-features = [
@@ -79,8 +81,6 @@
   hardware.bluetooth.powerOnBoot = false;
   #services.blueman.enable = true;
 
-  programs.light.enable = true;
-
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
 
@@ -96,16 +96,13 @@
       "wireshark"
     ];
     shell = pkgs.fish;
-    openssh.authorizedKeys.keys = builtins.attrValues flake-inputs.self.data.sshKeys;
   };
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
-  # List packages installed in system profile. To search, run:
-  # $ nix search wget
   environment.systemPackages = with pkgs; [
-    vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+    vim
     wget
     firefox
     git
@@ -113,18 +110,10 @@
 
   environment.localBinInPath = true;
 
-  # Some programs need SUID wrappers, can be configured further or are
-  # started in user sessions.
-  # programs.mtr.enable = true;
-  # programs.gnupg.agent = {
-  #   enable = true;
-  #   enableSSHSupport = true;
-  # };
-
   programs.steam = {
     enable = true;
-    remotePlay.openFirewall = true; # Open ports in the firewall for Steam Remote Play
-    dedicatedServer.openFirewall = true; # Open ports in the firewall for Source Dedicated Server
+    remotePlay.openFirewall = true;
+    dedicatedServer.openFirewall = true;
   };
 
   # KDE Connect
@@ -136,7 +125,7 @@
   programs.fish.enable = true;
 
   programs.ssh = {
-    startAgent = true;
+    startAgent = false;
     knownHosts = flake-inputs.self.data.sshHosts;
   };
 
@@ -152,15 +141,6 @@
   };
 
   # List services that you want to enable:
-
-  # Enable the OpenSSH daemon.
-  services.openssh = {
-    enable = false;
-    banner = ''
-      Authorized access only! If you are not authorized to access or use this system, disconnect now!
-    '';
-    settings.PasswordAuthentication = false;
-  };
 
   services.fprintd.enable = true;
 

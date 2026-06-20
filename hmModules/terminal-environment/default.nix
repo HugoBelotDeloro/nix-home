@@ -34,7 +34,7 @@ let
         entr
         fd
         jq
-        neofetch
+        fastfetch
         sd
         unzip
         zip

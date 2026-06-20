@@ -45,7 +45,7 @@
           let
             pactl = command: "${pkgs.pulseaudio}/bin/pactl ${command}";
             pipewire-switch-sink = "${flake-inputs.self.packages.x86_64-linux.pipewire-switch-sink}/bin/pipewire-switch-sink";
-            light = "${pkgs.light}/bin/light";
+            brightnessctl = "${pkgs.brightnessctl}/bin/brightnessctl";
             flameshot = "${pkgs.flameshot}/bin/flameshot";
           in
           {
@@ -68,8 +68,8 @@
             "XF86AudioMute" = "exec --no-startup-id ${pactl "set-sink-mute @DEFAULT_SINK@ toggle"}";
             "Shift+XF86AudioMute" = "exec --no-startup-id ${pipewire-switch-sink}";
 
-            "XF86MonBrightnessUp" = "exec --no-startup-id ${light} -A 5";
-            "XF86MonBrightnessDown" = "exec --no-startup-id ${light} -U 5";
+            "XF86MonBrightnessUp" = "exec --no-startup-id ${brightnessctl} set 5%+";
+            "XF86MonBrightnessDown" = "exec --no-startup-id ${brightnessctl} set 5%-";
 
             "Print" = "exec --no-startup-id ${flameshot} full --clipboard";
             "${mod}+Shift+Print" = "exec --no-startup-id ${flameshot} gui";

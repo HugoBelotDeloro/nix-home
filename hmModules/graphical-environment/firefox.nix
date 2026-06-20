@@ -1,10 +1,12 @@
-{ ... }:
+{ config, ... }:
 
 {
   home.sessionVariables.BROWSER = "firefox";
 
   programs.firefox = {
     enable = true;
+
+    configPath = "${config.xdg.configHome}/mozilla/firefox";
 
     policies =
       let
@@ -83,6 +85,11 @@
           # YouTube No Translation
           "{9a3104a2-02c2-464c-b069-82344e5ed4ec}" = {
             install_url = "https://addons.mozilla.org/firefox/downloads/latest/youtube-no-translation/latest.xpi";
+            installation_mode = "force_installed";
+          };
+          # SponserBlock
+          "sponsorBlocker@ajay.app" = {
+            install_url = "https://addons.mozilla.org/firefox/downloads/latest/sponsorblock/latest.xpi";
             installation_mode = "force_installed";
           };
         };

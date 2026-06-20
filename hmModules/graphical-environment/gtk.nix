@@ -11,6 +11,7 @@
   #"Arc"
   #"Pop"
   ;
+  gtk.gtk4.theme = null;
 
   home.packages = with pkgs; [
     #tela-icon-theme

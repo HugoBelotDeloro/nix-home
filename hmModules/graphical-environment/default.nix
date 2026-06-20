@@ -29,10 +29,16 @@ let
       programs.autorandr.enable = true;
 
       services.flameshot.enable = true;
+      services.flameshot.settings.General = {
+        useGrimAdapter = true;
+        disabledGrimWarning = true;
+        showStartupLaunchMessage = false;
+      };
+
       #services.pasystray.enable = true; one day i need to make a pr
 
       services.gammastep = {
-        enable = true;
+        enable = false;
         tray = true;
 
         dawnTime = "6:00-8:00";
@@ -54,6 +60,8 @@ let
         lxappearance
         fontpreview
         rofimoji
+
+        grim # For flameshot on Wayland
       ];
     };
 in

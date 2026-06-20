@@ -83,8 +83,6 @@
   hardware.bluetooth.powerOnBoot = false;
   services.blueman.enable = false;
 
-  programs.light.enable = false;
-
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
 
