@@ -10,15 +10,18 @@
   environment.systemPackages = with pkgs; [
     hyprshutdown
     hyprpolkitagent
-    hyprsunset
     hyprsysteminfo
     hyprsysteminfo
     hypridle
+    hyprlock
     hyprlauncher
     hyprpaper
     hyprcursor
     flake-inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
 
+    sunsetr
+
     playerctl
+    brightnessctl
   ];
 }

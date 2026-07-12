@@ -41,12 +41,15 @@ in
     minecraft
     terminalEnvironment.module
     vscode
-    mpd
+    # mpd
     # flake-inputs.nix-doom-emacs.hmModule # project currently broken
     ./virtualisation.nix
   ];
 
   services.home-manager.autoExpire.enable = true;
+
+  services.kdeconnect.enable = true;
+  services.kdeconnect.indicator = true;
 
   # My usual packages
   home.packages =

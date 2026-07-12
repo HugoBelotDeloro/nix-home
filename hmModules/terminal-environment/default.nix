@@ -43,6 +43,7 @@ let
         gitui
         doggo
         usbutils
+        file
       ];
     };
 in

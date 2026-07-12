@@ -34,31 +34,18 @@
     dates = "weekly";
     options = "--delete-older-than 14d";
   };
+  nixpkgs.config.allowUnfree = true;
 
-  # Bootloader.
+
   boot.loader.systemd-boot.enable = true;
   boot.loader.systemd-boot.configurationLimit = 10;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.efi.efiSysMountPoint = "/boot/efi";
 
-  # Set your time zone.
   time.timeZone = "Europe/Paris";
-
-  # Select internationalisation properties.
   i18n.defaultLocale = "fr_FR.UTF-8";
-
-  # Enable the X11 windowing system.
-  services.xserver.enable = true;
-
-  services.desktopManager.plasma6.enable = true;
-
-  # Configure keymap in X11
-  services.xserver.xkb.layout = "fr";
-
-  # Configure console keymap
   console.keyMap = "fr";
 
-  # Enable CUPS to print documents.
   services.printing.enable = true;
 
   services.pulseaudio.enable = false;
@@ -68,23 +55,23 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    # If you want to use JACK applications, uncomment this
-    #jack.enable = true;
-
-    # use the example session manager (no others are packaged yet so this is enabled by default,
-    # no need to redefine it in your config for now)
-    #media-session.enable = true;
   };
 
-  # Bluetooth
+  boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
+
   hardware.bluetooth.enable = true;
-  hardware.bluetooth.powerOnBoot = false;
-  #services.blueman.enable = true;
+  hardware.bluetooth.powerOnBoot = true;
 
-  # Enable touchpad support (enabled default in most desktopManager).
-  # services.libinput.enable = true;
+  services.fwupd.enable = true;
+  services.fwupd.extraRemotes = [ "lvfs-testing" ];
 
-  # Define a user account. Don't forget to set a password with ‘passwd’.
+  services.fprintd.enable = true;
+
+  services.hardware.bolt.enable = true;
+  services.upower.enable = true;
+
+  programs.fish.enable = true;
+
   users.users.${username} = {
     isNormalUser = true;
     description = "Hugo Belot-Deloro";
@@ -97,9 +84,6 @@
     ];
     shell = pkgs.fish;
   };
-
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
 
   environment.systemPackages = with pkgs; [
     vim
@@ -122,8 +106,6 @@
     allowedUDPPortRanges = allowedTCPPortRanges;
   };
 
-  programs.fish.enable = true;
-
   programs.ssh = {
     startAgent = false;
     knownHosts = flake-inputs.self.data.sshHosts;
@@ -140,28 +122,9 @@
     };
   };
 
-  # List services that you want to enable:
-
-  services.fprintd.enable = true;
-
-  services.fwupd.enable = true;
-  services.fwupd.extraRemotes = [ "lvfs-testing" ];
-
-  services.autorandr.enable = true;
-
-  boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
-
-  services.hardware.bolt.enable = true;
-
   hardware.keyboard.qmk.enable = true;
   services.udev.packages = [ pkgs.via ];
 
-  # This value determines the NixOS release from which the default
-  # settings for stateful data, like file locations and database versions
-  # on your system were taken. It‘s perfectly fine and recommended to leave
-  # this value at the release version of the first install of this system.
-  # Before changing this value read the documentation for this option
-  # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
   system.stateVersion = "22.05"; # Did you read the comment?
 
 }
