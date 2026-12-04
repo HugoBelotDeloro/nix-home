@@ -29,7 +29,7 @@ in
     nix-home.flake = flake-inputs.self;
   };
 
-  services.easyeffects.enable = true;
+  services.easyeffects.enable = false;
   services.easyeffects.extraPresets.fw13 = builtins.fromJSON (
     builtins.readFile ./fw13-easy-effects.json
   );
@@ -65,6 +65,7 @@ in
       cryptsetup
       rpi-imager
       dmidecode
+      lshw
       nvtopPackages.amd
 
       # Graphical tools
